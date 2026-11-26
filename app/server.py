@@ -13,7 +13,7 @@ from .engine import analyze
 ROOT = Path(__file__).resolve().parent.parent
 WEB_ROOT = ROOT / "web"
 MAX_BODY_BYTES = 700_000
-STATIC_FILES = {"/": "index.html", "/index.html": "index.html", "/styles.css": "styles.css", "/app.js": "app.js"}
+STATIC_FILES = {"/": "index.html", "/index.html": "index.html", "/styles.css": "styles.css", "/app.js": "app.js", "/demo-data.json": "demo-data.json"}
 
 
 class SpecSentinelHandler(BaseHTTPRequestHandler):

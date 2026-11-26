@@ -2,6 +2,9 @@
 
 const $ = (selector) => document.querySelector(selector);
 const state = { mode: "snippet", result: null, activeTab: "findings" };
+const demoMode = new URLSearchParams(window.location.search).get("demo") === "1";
+let demoData = null;
+if (demoMode) document.querySelector(".offline-pill").textContent = "Static demo · no backend";
 
 const samples = {
   vulnerable: {
@@ -251,6 +254,17 @@ async function analyzeChange() {
   $("#analyze-label").textContent = "Analyzing…";
   $("#loading-overlay").hidden = false;
   try {
+    if (demoMode) {
+      if (!demoData) {
+        const demoResponse = await fetch("./demo-data.json");
+        if (!demoResponse.ok) throw new Error("Static demo data could not be loaded.");
+        demoData = await demoResponse.json();
+      }
+      const key = Object.keys(samples).find((candidate) => samples[candidate].source === content);
+      if (!key) throw new Error("The static demo supports bundled samples only. Run the local app for arbitrary input.");
+      renderResult(demoData[key][$("#run-tests").checked ? "tested" : "plain"]);
+      return;
+    }
     const response = await fetch("/api/analyze", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -322,3 +336,7 @@ $("#download-report").addEventListener("click", () => {
 });
 
 updateCount();
+if (demoMode) {
+  loadSample("vulnerable");
+  analyzeChange();
+}

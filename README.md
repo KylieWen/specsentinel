@@ -25,6 +25,16 @@ python run.py --port 9000 --open
 
 Stop it with `Ctrl+C`.
 
+## Static demo for GitHub Pages
+
+The `web/` directory can be hosted as a static site. Open `?demo=1` to use four precomputed bundled samples without a backend:
+
+```bash
+python -m http.server 8766 --directory web
+```
+
+Open <http://127.0.0.1:8766/?demo=1>. The static mode never accepts arbitrary source for analysis; use the local app for custom input. Set the GitHub Pages source to the `web/` folder.
+
 ## Test and benchmark
 
 From the project root:
@@ -33,6 +43,7 @@ From the project root:
 python -m unittest discover -s tests -v
 python benchmark.py
 python benchmark.py --check
+python build_demo_data.py --check
 ```
 
 The benchmark reads only the fixed manifest at `benchmarks/manifest.json` and bundled files in `fixtures/`. It writes deterministic `benchmarks/report.json` and `benchmarks/report.md`. `--check` fails when the committed reports are stale. The current v2 corpus has 34 fixtures (17 vulnerable, 17 safe), 19 category true positives, 0 false positives, 0 false negatives, and 0 analysis gaps.
@@ -89,10 +100,11 @@ Supported modes: `snippet`, `diff`. Supported language overrides: `auto`, `pytho
 
 ```text
 app/                 parser, analyzers, patch builder, engine, curated tests, server
-web/                 responsive localhost UI (HTML/CSS/vanilla JS)
+web/                 responsive localhost UI and static Pages demo
 fixtures/            safe/vulnerable samples and fixed benchmark corpus
 tests/               deterministic unittest suite
 benchmarks/          fixed manifest and generated aggregate reports
+build_demo_data.py   deterministic static-demo payload generator
 .kiro/specs/         requirements, design, implementation tasks
 .kiro/steering/      project boundaries and conventions
 .kiro/hooks/         current Kiro IDE 1.x Stop hook that runs the deterministic test suite
@@ -113,7 +125,7 @@ LICENSE              MIT license
 
 ## Kiro usage
 
-SpecSentinel was reviewed in **Kiro IDE 1.4.236** using a Google-authenticated session. Kiro read `app/server.py`, `app/python_analyzer.py`, and `app/js_analyzer.py`, ran the 42-test suite, and returned twelve concrete findings. The reviewed issues were fixed and regression tests were added, bringing the suite to 50 tests. See [KIRO_REVIEW.md](KIRO_REVIEW.md) for the session ID, prompt, findings, and verification evidence.
+SpecSentinel was reviewed in **Kiro IDE 1.4.236** using a Google-authenticated session. Kiro read `app/server.py`, `app/python_analyzer.py`, and `app/js_analyzer.py`, ran the 42-test suite, and returned twelve concrete findings. The reviewed issues were fixed and regression tests were added, bringing the suite to 52 tests, including static-demo payload checks. See [KIRO_REVIEW.md](KIRO_REVIEW.md) for the session ID, prompt, findings, and verification evidence.
 
 ## License
 

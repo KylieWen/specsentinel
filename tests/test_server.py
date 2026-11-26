@@ -51,6 +51,9 @@ class ServerTests(unittest.TestCase):
         status, _, body = self.request("/app.js")
         self.assertEqual(200, status)
         self.assertIn(b"fetch(\"/api/analyze\"", body)
+        status, _, body = self.request("/demo-data.json")
+        self.assertEqual(200, status)
+        self.assertIn("vulnerable", json.loads(body))
 
     def test_analysis_endpoint(self):
         status, _, body = self.request("/api/analyze", method="POST", payload={

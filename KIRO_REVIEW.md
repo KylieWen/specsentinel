@@ -46,7 +46,7 @@ Kiro read the three requested files, executed the project's unittest suite, and 
 
 ## Post-fix Verification
 
-- `python -m unittest discover -s tests -v`: **50/50 passed**.
+- `python -m unittest discover -s tests -v`: **52/52 passed**.
 - `python benchmark.py --check`: reports current; fixed 34-fixture benchmark records 19 true positives, 0 false positives, 0 false negatives, and 0 analysis gaps.
 - Browser smoke test: vulnerable sample produces five findings and one review-only patch; curated regression suite passes 4/4 without executing submitted code.
 

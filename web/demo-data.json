@@ -1,0 +1,932 @@
+{
+  "diff": {
+    "plain": {
+      "files": [
+        {
+          "analyzer": "python_ast",
+          "language": "python",
+          "line_count": 7,
+          "new_file": false,
+          "path": "routes.py"
+        }
+      ],
+      "findings": [
+        {
+          "analyzer": "python_ast",
+          "category": "dangerous_api",
+          "column": 22,
+          "confidence": "high",
+          "cwe": "CWE-95",
+          "evidence": "eval(expression)",
+          "file": "routes.py",
+          "id": "py-bf43fec37b",
+          "line": 7,
+          "message": "eval evaluates source text at runtime. If any argument is attacker-controlled this becomes code execution.",
+          "patch_key": "",
+          "recommendation": "Replace dynamic execution with a fixed operation. For literal data only, ast.literal_eval is a constrained alternative.",
+          "severity": "critical",
+          "title": "Dynamic EVAL can execute submitted code"
+        },
+        {
+          "analyzer": "python_ast",
+          "category": "input_validation",
+          "column": 22,
+          "confidence": "medium",
+          "cwe": "CWE-94",
+          "evidence": "eval(expression)",
+          "file": "routes.py",
+          "id": "py-e97f483843",
+          "line": 7,
+          "message": "A route parameter or request-derived name is used directly in code_or_command handling. The analyzer found no local conversion, validator, or allowlist.",
+          "patch_key": "",
+          "recommendation": "Validate type, length, format, and allowed values at the boundary; use parameterized queries or fixed command argument lists.",
+          "severity": "high",
+          "title": "Route input reaches a code_or_command sink without local validation"
+        }
+      ],
+      "notes": [
+        "Offline deterministic analysis; no submitted code was executed, imported, or written to disk.",
+        "Findings are source-pattern evidence, not proof of exploitability. Confidence reflects analyzer certainty, not risk severity.",
+        "Dependency checks use a small fixed offline signature set, not live advisories or transitive resolution.",
+        "Diff analysis examines post-change additions/context hunk by hunk; incomplete syntactic units may produce an AST analysis gap."
+      ],
+      "patches": [],
+      "security": {
+        "external_network_calls": false,
+        "patch_application": "never",
+        "submitted_code_executed": false,
+        "submitted_code_imported": false,
+        "submitted_content_written": false,
+        "test_execution_scope": "bundled curated fixtures only"
+      },
+      "summary": {
+        "analyzers": [
+          "python_ast"
+        ],
+        "counts": {
+          "critical": 1,
+          "high": 1,
+          "low": 0,
+          "medium": 0
+        },
+        "file_count": 1,
+        "finding_count": 2,
+        "risk_label": "critical",
+        "risk_score": 55
+      },
+      "tests": {
+        "boundary": "Curated tests were not requested. Submitted code is never used as a test.",
+        "case_count": 0,
+        "cases": [],
+        "failed": 0,
+        "passed": 0,
+        "status": "not_run"
+      }
+    },
+    "tested": {
+      "files": [
+        {
+          "analyzer": "python_ast",
+          "language": "python",
+          "line_count": 7,
+          "new_file": false,
+          "path": "routes.py"
+        }
+      ],
+      "findings": [
+        {
+          "analyzer": "python_ast",
+          "category": "dangerous_api",
+          "column": 22,
+          "confidence": "high",
+          "cwe": "CWE-95",
+          "evidence": "eval(expression)",
+          "file": "routes.py",
+          "id": "py-bf43fec37b",
+          "line": 7,
+          "message": "eval evaluates source text at runtime. If any argument is attacker-controlled this becomes code execution.",
+          "patch_key": "",
+          "recommendation": "Replace dynamic execution with a fixed operation. For literal data only, ast.literal_eval is a constrained alternative.",
+          "severity": "critical",
+          "title": "Dynamic EVAL can execute submitted code"
+        },
+        {
+          "analyzer": "python_ast",
+          "category": "input_validation",
+          "column": 22,
+          "confidence": "medium",
+          "cwe": "CWE-94",
+          "evidence": "eval(expression)",
+          "file": "routes.py",
+          "id": "py-e97f483843",
+          "line": 7,
+          "message": "A route parameter or request-derived name is used directly in code_or_command handling. The analyzer found no local conversion, validator, or allowlist.",
+          "patch_key": "",
+          "recommendation": "Validate type, length, format, and allowed values at the boundary; use parameterized queries or fixed command argument lists.",
+          "severity": "high",
+          "title": "Route input reaches a code_or_command sink without local validation"
+        }
+      ],
+      "notes": [
+        "Offline deterministic analysis; no submitted code was executed, imported, or written to disk.",
+        "Findings are source-pattern evidence, not proof of exploitability. Confidence reflects analyzer certainty, not risk severity.",
+        "Dependency checks use a small fixed offline signature set, not live advisories or transitive resolution.",
+        "Diff analysis examines post-change additions/context hunk by hunk; incomplete syntactic units may produce an AST analysis gap."
+      ],
+      "patches": [],
+      "security": {
+        "external_network_calls": false,
+        "patch_application": "never",
+        "submitted_code_executed": false,
+        "submitted_code_imported": false,
+        "submitted_content_written": false,
+        "test_execution_scope": "bundled curated fixtures only"
+      },
+      "summary": {
+        "analyzers": [
+          "python_ast"
+        ],
+        "counts": {
+          "critical": 1,
+          "high": 1,
+          "low": 0,
+          "medium": 0
+        },
+        "file_count": 1,
+        "finding_count": 2,
+        "risk_label": "critical",
+        "risk_score": 55
+      },
+      "tests": {
+        "boundary": "Only bundled constant fixtures were analyzed. Submitted code and requested commands were never executed.",
+        "case_count": 4,
+        "cases": [
+          {
+            "actual_categories": [
+              "dangerous_api"
+            ],
+            "expected_category": "dangerous_api",
+            "id": "python-dangerous-api",
+            "passed": true,
+            "trusted_fixture": true
+          },
+          {
+            "actual_categories": [],
+            "expected_category": null,
+            "id": "python-safe-literal",
+            "passed": true,
+            "trusted_fixture": true
+          },
+          {
+            "actual_categories": [
+              "dangerous_api"
+            ],
+            "expected_category": "dangerous_api",
+            "id": "javascript-dangerous-api",
+            "passed": true,
+            "trusted_fixture": true
+          },
+          {
+            "actual_categories": [],
+            "expected_category": null,
+            "id": "javascript-safe-text",
+            "passed": true,
+            "trusted_fixture": true
+          }
+        ],
+        "failed": 0,
+        "passed": 4,
+        "selected_suites": [
+          "regression"
+        ],
+        "status": "passed"
+      }
+    }
+  },
+  "javascript": {
+    "plain": {
+      "files": [
+        {
+          "analyzer": "js_ts_lexical",
+          "language": "javascript",
+          "line_count": 18,
+          "new_file": false,
+          "path": "routes.ts"
+        }
+      ],
+      "findings": [
+        {
+          "analyzer": "js_ts_lexical",
+          "category": "dangerous_api",
+          "column": 1,
+          "confidence": "high",
+          "cwe": "CWE-78",
+          "evidence": "exec(\"git status \" + command);",
+          "file": "routes.ts",
+          "id": "js-1e36778c50",
+          "line": 7,
+          "message": "exec/execSync runs a shell command. Interpolated or concatenated input can inject commands.",
+          "patch_key": "",
+          "recommendation": "Use execFile/spawn with an argument array and shell:false; validate every argument.",
+          "severity": "critical",
+          "title": "child_process exec invokes a command shell"
+        },
+        {
+          "analyzer": "js_ts_lexical",
+          "category": "dangerous_api",
+          "column": 1,
+          "confidence": "high",
+          "cwe": "CWE-95",
+          "evidence": "res.send(eval(req.query.expression));",
+          "file": "routes.ts",
+          "id": "js-7507959dbc",
+          "line": 8,
+          "message": "The lexical scan found eval(...). Attacker-controlled text can become executable code.",
+          "patch_key": "",
+          "recommendation": "Remove eval. Parse structured data with JSON.parse and validate it, or use a fixed dispatch table.",
+          "severity": "critical",
+          "title": "eval executes a string as JavaScript"
+        },
+        {
+          "analyzer": "js_ts_lexical",
+          "category": "async_permission",
+          "column": 1,
+          "confidence": "low",
+          "cwe": "CWE-862",
+          "evidence": "await database.users.delete(req.params.id);",
+          "file": "routes.ts",
+          "id": "js-84b2eef0a8",
+          "line": 12,
+          "message": "A route-local lexical window contains an awaited mutation but no recognizable auth middleware or req.user check.",
+          "patch_key": "",
+          "recommendation": "Add framework authentication and object-level authorization middleware before the mutation. Verify app-level middleware manually.",
+          "severity": "high",
+          "title": "Async mutating route lacks a visible auth guard"
+        },
+        {
+          "analyzer": "js_ts_lexical",
+          "category": "dangerous_api",
+          "column": 1,
+          "confidence": "medium",
+          "cwe": "CWE-79",
+          "evidence": "document.querySelector(\"#result\").innerHTML = input;",
+          "file": "routes.ts",
+          "id": "js-8eb1c16e51",
+          "line": 17,
+          "message": "Assigning dynamic values to innerHTML can create DOM XSS when input or remote data is not sanitized.",
+          "patch_key": "",
+          "recommendation": "Use textContent for text. If HTML is required, sanitize with a maintained context-aware allowlist sanitizer.",
+          "severity": "high",
+          "title": "Untrusted markup may be assigned to innerHTML"
+        }
+      ],
+      "notes": [
+        "Offline deterministic analysis; no submitted code was executed, imported, or written to disk.",
+        "Findings are source-pattern evidence, not proof of exploitability. Confidence reflects analyzer certainty, not risk severity.",
+        "Dependency checks use a small fixed offline signature set, not live advisories or transitive resolution.",
+        "JavaScript/TypeScript results come only from a lexical heuristic scan; there is no type-aware parser, framework model, or data-flow proof."
+      ],
+      "patches": [],
+      "security": {
+        "external_network_calls": false,
+        "patch_application": "never",
+        "submitted_code_executed": false,
+        "submitted_code_imported": false,
+        "submitted_content_written": false,
+        "test_execution_scope": "bundled curated fixtures only"
+      },
+      "summary": {
+        "analyzers": [
+          "js_ts_lexical"
+        ],
+        "counts": {
+          "critical": 2,
+          "high": 2,
+          "low": 0,
+          "medium": 0
+        },
+        "file_count": 1,
+        "finding_count": 4,
+        "risk_label": "critical",
+        "risk_score": 100
+      },
+      "tests": {
+        "boundary": "Curated tests were not requested. Submitted code is never used as a test.",
+        "case_count": 0,
+        "cases": [],
+        "failed": 0,
+        "passed": 0,
+        "status": "not_run"
+      }
+    },
+    "tested": {
+      "files": [
+        {
+          "analyzer": "js_ts_lexical",
+          "language": "javascript",
+          "line_count": 18,
+          "new_file": false,
+          "path": "routes.ts"
+        }
+      ],
+      "findings": [
+        {
+          "analyzer": "js_ts_lexical",
+          "category": "dangerous_api",
+          "column": 1,
+          "confidence": "high",
+          "cwe": "CWE-78",
+          "evidence": "exec(\"git status \" + command);",
+          "file": "routes.ts",
+          "id": "js-1e36778c50",
+          "line": 7,
+          "message": "exec/execSync runs a shell command. Interpolated or concatenated input can inject commands.",
+          "patch_key": "",
+          "recommendation": "Use execFile/spawn with an argument array and shell:false; validate every argument.",
+          "severity": "critical",
+          "title": "child_process exec invokes a command shell"
+        },
+        {
+          "analyzer": "js_ts_lexical",
+          "category": "dangerous_api",
+          "column": 1,
+          "confidence": "high",
+          "cwe": "CWE-95",
+          "evidence": "res.send(eval(req.query.expression));",
+          "file": "routes.ts",
+          "id": "js-7507959dbc",
+          "line": 8,
+          "message": "The lexical scan found eval(...). Attacker-controlled text can become executable code.",
+          "patch_key": "",
+          "recommendation": "Remove eval. Parse structured data with JSON.parse and validate it, or use a fixed dispatch table.",
+          "severity": "critical",
+          "title": "eval executes a string as JavaScript"
+        },
+        {
+          "analyzer": "js_ts_lexical",
+          "category": "async_permission",
+          "column": 1,
+          "confidence": "low",
+          "cwe": "CWE-862",
+          "evidence": "await database.users.delete(req.params.id);",
+          "file": "routes.ts",
+          "id": "js-84b2eef0a8",
+          "line": 12,
+          "message": "A route-local lexical window contains an awaited mutation but no recognizable auth middleware or req.user check.",
+          "patch_key": "",
+          "recommendation": "Add framework authentication and object-level authorization middleware before the mutation. Verify app-level middleware manually.",
+          "severity": "high",
+          "title": "Async mutating route lacks a visible auth guard"
+        },
+        {
+          "analyzer": "js_ts_lexical",
+          "category": "dangerous_api",
+          "column": 1,
+          "confidence": "medium",
+          "cwe": "CWE-79",
+          "evidence": "document.querySelector(\"#result\").innerHTML = input;",
+          "file": "routes.ts",
+          "id": "js-8eb1c16e51",
+          "line": 17,
+          "message": "Assigning dynamic values to innerHTML can create DOM XSS when input or remote data is not sanitized.",
+          "patch_key": "",
+          "recommendation": "Use textContent for text. If HTML is required, sanitize with a maintained context-aware allowlist sanitizer.",
+          "severity": "high",
+          "title": "Untrusted markup may be assigned to innerHTML"
+        }
+      ],
+      "notes": [
+        "Offline deterministic analysis; no submitted code was executed, imported, or written to disk.",
+        "Findings are source-pattern evidence, not proof of exploitability. Confidence reflects analyzer certainty, not risk severity.",
+        "Dependency checks use a small fixed offline signature set, not live advisories or transitive resolution.",
+        "JavaScript/TypeScript results come only from a lexical heuristic scan; there is no type-aware parser, framework model, or data-flow proof."
+      ],
+      "patches": [],
+      "security": {
+        "external_network_calls": false,
+        "patch_application": "never",
+        "submitted_code_executed": false,
+        "submitted_code_imported": false,
+        "submitted_content_written": false,
+        "test_execution_scope": "bundled curated fixtures only"
+      },
+      "summary": {
+        "analyzers": [
+          "js_ts_lexical"
+        ],
+        "counts": {
+          "critical": 2,
+          "high": 2,
+          "low": 0,
+          "medium": 0
+        },
+        "file_count": 1,
+        "finding_count": 4,
+        "risk_label": "critical",
+        "risk_score": 100
+      },
+      "tests": {
+        "boundary": "Only bundled constant fixtures were analyzed. Submitted code and requested commands were never executed.",
+        "case_count": 4,
+        "cases": [
+          {
+            "actual_categories": [
+              "dangerous_api"
+            ],
+            "expected_category": "dangerous_api",
+            "id": "python-dangerous-api",
+            "passed": true,
+            "trusted_fixture": true
+          },
+          {
+            "actual_categories": [],
+            "expected_category": null,
+            "id": "python-safe-literal",
+            "passed": true,
+            "trusted_fixture": true
+          },
+          {
+            "actual_categories": [
+              "dangerous_api"
+            ],
+            "expected_category": "dangerous_api",
+            "id": "javascript-dangerous-api",
+            "passed": true,
+            "trusted_fixture": true
+          },
+          {
+            "actual_categories": [],
+            "expected_category": null,
+            "id": "javascript-safe-text",
+            "passed": true,
+            "trusted_fixture": true
+          }
+        ],
+        "failed": 0,
+        "passed": 4,
+        "selected_suites": [
+          "regression"
+        ],
+        "status": "passed"
+      }
+    }
+  },
+  "safe": {
+    "plain": {
+      "files": [
+        {
+          "analyzer": "python_ast",
+          "language": "python",
+          "line_count": 23,
+          "new_file": false,
+          "path": "safe_routes.py"
+        }
+      ],
+      "findings": [],
+      "notes": [
+        "Offline deterministic analysis; no submitted code was executed, imported, or written to disk.",
+        "Findings are source-pattern evidence, not proof of exploitability. Confidence reflects analyzer certainty, not risk severity.",
+        "Dependency checks use a small fixed offline signature set, not live advisories or transitive resolution."
+      ],
+      "patches": [],
+      "security": {
+        "external_network_calls": false,
+        "patch_application": "never",
+        "submitted_code_executed": false,
+        "submitted_code_imported": false,
+        "submitted_content_written": false,
+        "test_execution_scope": "bundled curated fixtures only"
+      },
+      "summary": {
+        "analyzers": [
+          "none"
+        ],
+        "counts": {
+          "critical": 0,
+          "high": 0,
+          "low": 0,
+          "medium": 0
+        },
+        "file_count": 1,
+        "finding_count": 0,
+        "risk_label": "clear",
+        "risk_score": 0
+      },
+      "tests": {
+        "boundary": "Curated tests were not requested. Submitted code is never used as a test.",
+        "case_count": 0,
+        "cases": [],
+        "failed": 0,
+        "passed": 0,
+        "status": "not_run"
+      }
+    },
+    "tested": {
+      "files": [
+        {
+          "analyzer": "python_ast",
+          "language": "python",
+          "line_count": 23,
+          "new_file": false,
+          "path": "safe_routes.py"
+        }
+      ],
+      "findings": [],
+      "notes": [
+        "Offline deterministic analysis; no submitted code was executed, imported, or written to disk.",
+        "Findings are source-pattern evidence, not proof of exploitability. Confidence reflects analyzer certainty, not risk severity.",
+        "Dependency checks use a small fixed offline signature set, not live advisories or transitive resolution."
+      ],
+      "patches": [],
+      "security": {
+        "external_network_calls": false,
+        "patch_application": "never",
+        "submitted_code_executed": false,
+        "submitted_code_imported": false,
+        "submitted_content_written": false,
+        "test_execution_scope": "bundled curated fixtures only"
+      },
+      "summary": {
+        "analyzers": [
+          "none"
+        ],
+        "counts": {
+          "critical": 0,
+          "high": 0,
+          "low": 0,
+          "medium": 0
+        },
+        "file_count": 1,
+        "finding_count": 0,
+        "risk_label": "clear",
+        "risk_score": 0
+      },
+      "tests": {
+        "boundary": "Only bundled constant fixtures were analyzed. Submitted code and requested commands were never executed.",
+        "case_count": 4,
+        "cases": [
+          {
+            "actual_categories": [
+              "dangerous_api"
+            ],
+            "expected_category": "dangerous_api",
+            "id": "python-dangerous-api",
+            "passed": true,
+            "trusted_fixture": true
+          },
+          {
+            "actual_categories": [],
+            "expected_category": null,
+            "id": "python-safe-literal",
+            "passed": true,
+            "trusted_fixture": true
+          },
+          {
+            "actual_categories": [
+              "dangerous_api"
+            ],
+            "expected_category": "dangerous_api",
+            "id": "javascript-dangerous-api",
+            "passed": true,
+            "trusted_fixture": true
+          },
+          {
+            "actual_categories": [],
+            "expected_category": null,
+            "id": "javascript-safe-text",
+            "passed": true,
+            "trusted_fixture": true
+          }
+        ],
+        "failed": 0,
+        "passed": 4,
+        "selected_suites": [
+          "regression"
+        ],
+        "status": "passed"
+      }
+    }
+  },
+  "vulnerable": {
+    "plain": {
+      "files": [
+        {
+          "analyzer": "python_ast",
+          "language": "python",
+          "line_count": 18,
+          "new_file": false,
+          "path": "routes.py"
+        }
+      ],
+      "findings": [
+        {
+          "analyzer": "python_ast",
+          "category": "dangerous_api",
+          "column": 5,
+          "confidence": "high",
+          "cwe": "CWE-78",
+          "evidence": "os.system(parsed)",
+          "file": "routes.py",
+          "id": "py-5161461247",
+          "line": 11,
+          "message": "A shell command is assembled and executed. User-controlled text can inject additional commands.",
+          "patch_key": "",
+          "recommendation": "Use subprocess.run with an argument list and shell=False, plus an allowlist of operations.",
+          "severity": "critical",
+          "title": "os.system invokes a command shell"
+        },
+        {
+          "analyzer": "python_ast",
+          "category": "dangerous_api",
+          "column": 14,
+          "confidence": "medium",
+          "cwe": "CWE-502",
+          "evidence": "yaml.load(command)",
+          "file": "routes.py",
+          "id": "py-102179759b",
+          "line": 10,
+          "message": "Unsafe YAML loaders can instantiate Python objects. PyYAML behavior depends on the installed version and loader.",
+          "patch_key": "yaml-safe",
+          "recommendation": "Use yaml.safe_load with SafeLoader and validate the resulting data shape.",
+          "severity": "high",
+          "title": "YAML loader permits unsafe object construction"
+        },
+        {
+          "analyzer": "python_ast",
+          "category": "input_validation",
+          "column": 14,
+          "confidence": "medium",
+          "cwe": "CWE-502",
+          "evidence": "yaml.load(command)",
+          "file": "routes.py",
+          "id": "py-36b9d87fe0",
+          "line": 10,
+          "message": "A route parameter or request-derived name is used directly in deserialization handling. The analyzer found no local conversion, validator, or allowlist.",
+          "patch_key": "",
+          "recommendation": "Validate type, length, format, and allowed values at the boundary; use parameterized queries or fixed command argument lists.",
+          "severity": "high",
+          "title": "Route input reaches a deserialization sink without local validation"
+        },
+        {
+          "analyzer": "python_ast",
+          "category": "dangerous_api",
+          "column": 5,
+          "confidence": "high",
+          "cwe": "CWE-78",
+          "evidence": "subprocess.run(parsed, shell=True)",
+          "file": "routes.py",
+          "id": "py-25cd19fc3b",
+          "line": 12,
+          "message": "shell=True routes arguments through a command shell and increases command-injection exposure.",
+          "patch_key": "",
+          "recommendation": "Keep shell=False and pass a list of arguments. Validate values against an allowlist.",
+          "severity": "high",
+          "title": "subprocess explicitly enables a shell"
+        },
+        {
+          "analyzer": "python_ast",
+          "category": "async_permission",
+          "column": 11,
+          "confidence": "medium",
+          "cwe": "CWE-862",
+          "evidence": "database.users.delete(user_id)",
+          "file": "routes.py",
+          "id": "py-a446eb16a3",
+          "line": 17,
+          "message": "An awaited mutation occurs in a POST/PUT/PATCH/DELETE route without a recognized authentication or authorization decorator/guard.",
+          "patch_key": "",
+          "recommendation": "Require authentication and enforce object-level permission checks before awaiting the mutation. Framework middleware may satisfy this rule but must be verified manually.",
+          "severity": "high",
+          "title": "Async mutating route has no recognizable authorization guard"
+        }
+      ],
+      "notes": [
+        "Offline deterministic analysis; no submitted code was executed, imported, or written to disk.",
+        "Findings are source-pattern evidence, not proof of exploitability. Confidence reflects analyzer certainty, not risk severity.",
+        "Dependency checks use a small fixed offline signature set, not live advisories or transitive resolution."
+      ],
+      "patches": [
+        {
+          "after": "    parsed = yaml.safe_load(command)",
+          "before": "    parsed = yaml.load(command)",
+          "diff": "--- a/routes.py\n+++ b/routes.py\n@@ -1 +1 @@\n-    parsed = yaml.load(command)\n+    parsed = yaml.safe_load(command)\n",
+          "file": "routes.py",
+          "finding_id": "py-102179759b",
+          "id": "patch-py-102179759b",
+          "language": "python",
+          "notes": "SafeLoader rejects arbitrary Python object tags; accepted document shapes may intentionally become narrower. Review required; SpecSentinel never applies this automatically.",
+          "title": "Use yaml.safe_load"
+        }
+      ],
+      "security": {
+        "external_network_calls": false,
+        "patch_application": "never",
+        "submitted_code_executed": false,
+        "submitted_code_imported": false,
+        "submitted_content_written": false,
+        "test_execution_scope": "bundled curated fixtures only"
+      },
+      "summary": {
+        "analyzers": [
+          "python_ast"
+        ],
+        "counts": {
+          "critical": 1,
+          "high": 4,
+          "low": 0,
+          "medium": 0
+        },
+        "file_count": 1,
+        "finding_count": 5,
+        "risk_label": "critical",
+        "risk_score": 100
+      },
+      "tests": {
+        "boundary": "Curated tests were not requested. Submitted code is never used as a test.",
+        "case_count": 0,
+        "cases": [],
+        "failed": 0,
+        "passed": 0,
+        "status": "not_run"
+      }
+    },
+    "tested": {
+      "files": [
+        {
+          "analyzer": "python_ast",
+          "language": "python",
+          "line_count": 18,
+          "new_file": false,
+          "path": "routes.py"
+        }
+      ],
+      "findings": [
+        {
+          "analyzer": "python_ast",
+          "category": "dangerous_api",
+          "column": 5,
+          "confidence": "high",
+          "cwe": "CWE-78",
+          "evidence": "os.system(parsed)",
+          "file": "routes.py",
+          "id": "py-5161461247",
+          "line": 11,
+          "message": "A shell command is assembled and executed. User-controlled text can inject additional commands.",
+          "patch_key": "",
+          "recommendation": "Use subprocess.run with an argument list and shell=False, plus an allowlist of operations.",
+          "severity": "critical",
+          "title": "os.system invokes a command shell"
+        },
+        {
+          "analyzer": "python_ast",
+          "category": "dangerous_api",
+          "column": 14,
+          "confidence": "medium",
+          "cwe": "CWE-502",
+          "evidence": "yaml.load(command)",
+          "file": "routes.py",
+          "id": "py-102179759b",
+          "line": 10,
+          "message": "Unsafe YAML loaders can instantiate Python objects. PyYAML behavior depends on the installed version and loader.",
+          "patch_key": "yaml-safe",
+          "recommendation": "Use yaml.safe_load with SafeLoader and validate the resulting data shape.",
+          "severity": "high",
+          "title": "YAML loader permits unsafe object construction"
+        },
+        {
+          "analyzer": "python_ast",
+          "category": "input_validation",
+          "column": 14,
+          "confidence": "medium",
+          "cwe": "CWE-502",
+          "evidence": "yaml.load(command)",
+          "file": "routes.py",
+          "id": "py-36b9d87fe0",
+          "line": 10,
+          "message": "A route parameter or request-derived name is used directly in deserialization handling. The analyzer found no local conversion, validator, or allowlist.",
+          "patch_key": "",
+          "recommendation": "Validate type, length, format, and allowed values at the boundary; use parameterized queries or fixed command argument lists.",
+          "severity": "high",
+          "title": "Route input reaches a deserialization sink without local validation"
+        },
+        {
+          "analyzer": "python_ast",
+          "category": "dangerous_api",
+          "column": 5,
+          "confidence": "high",
+          "cwe": "CWE-78",
+          "evidence": "subprocess.run(parsed, shell=True)",
+          "file": "routes.py",
+          "id": "py-25cd19fc3b",
+          "line": 12,
+          "message": "shell=True routes arguments through a command shell and increases command-injection exposure.",
+          "patch_key": "",
+          "recommendation": "Keep shell=False and pass a list of arguments. Validate values against an allowlist.",
+          "severity": "high",
+          "title": "subprocess explicitly enables a shell"
+        },
+        {
+          "analyzer": "python_ast",
+          "category": "async_permission",
+          "column": 11,
+          "confidence": "medium",
+          "cwe": "CWE-862",
+          "evidence": "database.users.delete(user_id)",
+          "file": "routes.py",
+          "id": "py-a446eb16a3",
+          "line": 17,
+          "message": "An awaited mutation occurs in a POST/PUT/PATCH/DELETE route without a recognized authentication or authorization decorator/guard.",
+          "patch_key": "",
+          "recommendation": "Require authentication and enforce object-level permission checks before awaiting the mutation. Framework middleware may satisfy this rule but must be verified manually.",
+          "severity": "high",
+          "title": "Async mutating route has no recognizable authorization guard"
+        }
+      ],
+      "notes": [
+        "Offline deterministic analysis; no submitted code was executed, imported, or written to disk.",
+        "Findings are source-pattern evidence, not proof of exploitability. Confidence reflects analyzer certainty, not risk severity.",
+        "Dependency checks use a small fixed offline signature set, not live advisories or transitive resolution."
+      ],
+      "patches": [
+        {
+          "after": "    parsed = yaml.safe_load(command)",
+          "before": "    parsed = yaml.load(command)",
+          "diff": "--- a/routes.py\n+++ b/routes.py\n@@ -1 +1 @@\n-    parsed = yaml.load(command)\n+    parsed = yaml.safe_load(command)\n",
+          "file": "routes.py",
+          "finding_id": "py-102179759b",
+          "id": "patch-py-102179759b",
+          "language": "python",
+          "notes": "SafeLoader rejects arbitrary Python object tags; accepted document shapes may intentionally become narrower. Review required; SpecSentinel never applies this automatically.",
+          "title": "Use yaml.safe_load"
+        }
+      ],
+      "security": {
+        "external_network_calls": false,
+        "patch_application": "never",
+        "submitted_code_executed": false,
+        "submitted_code_imported": false,
+        "submitted_content_written": false,
+        "test_execution_scope": "bundled curated fixtures only"
+      },
+      "summary": {
+        "analyzers": [
+          "python_ast"
+        ],
+        "counts": {
+          "critical": 1,
+          "high": 4,
+          "low": 0,
+          "medium": 0
+        },
+        "file_count": 1,
+        "finding_count": 5,
+        "risk_label": "critical",
+        "risk_score": 100
+      },
+      "tests": {
+        "boundary": "Only bundled constant fixtures were analyzed. Submitted code and requested commands were never executed.",
+        "case_count": 4,
+        "cases": [
+          {
+            "actual_categories": [
+              "dangerous_api"
+            ],
+            "expected_category": "dangerous_api",
+            "id": "python-dangerous-api",
+            "passed": true,
+            "trusted_fixture": true
+          },
+          {
+            "actual_categories": [],
+            "expected_category": null,
+            "id": "python-safe-literal",
+            "passed": true,
+            "trusted_fixture": true
+          },
+          {
+            "actual_categories": [
+              "dangerous_api"
+            ],
+            "expected_category": "dangerous_api",
+            "id": "javascript-dangerous-api",
+            "passed": true,
+            "trusted_fixture": true
+          },
+          {
+            "actual_categories": [],
+            "expected_category": null,
+            "id": "javascript-safe-text",
+            "passed": true,
+            "trusted_fixture": true
+          }
+        ],
+        "failed": 0,
+        "passed": 4,
+        "selected_suites": [
+          "regression"
+        ],
+        "status": "passed"
+      }
+    }
+  }
+}
