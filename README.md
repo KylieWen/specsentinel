@@ -10,7 +10,7 @@ A 61-second silent-captioned H.264 demo is included at [`media/specsentinel-demo
 
 ## Run locally
 
-Requirements: Python 3.10+ and a modern browser. No packages, accounts, API keys, paid services, or network access are required.
+On Windows, double-click `run-windows.bat` to start the server and open the browser. Requirements: Python 3.10+ and a modern browser. No packages, accounts, API keys, paid services, or network access are required.
 
 ```bash
 cd specsentinel
