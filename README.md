@@ -35,7 +35,7 @@ python benchmark.py
 python benchmark.py --check
 ```
 
-The benchmark reads only the fixed manifest at `benchmarks/manifest.json` and bundled files in `fixtures/`. It writes deterministic `benchmarks/report.json` and `benchmarks/report.md`. `--check` fails when the committed reports are stale.
+The benchmark reads only the fixed manifest at `benchmarks/manifest.json` and bundled files in `fixtures/`. It writes deterministic `benchmarks/report.json` and `benchmarks/report.md`. `--check` fails when the committed reports are stale. The current v2 corpus has 34 fixtures (17 vulnerable, 17 safe), 19 category true positives, 0 false positives, 0 false negatives, and 0 analysis gaps.
 
 The in-product **Run curated regression tests** option analyzes a fixed set of bundled constant snippets. It does not run submitted code and does not accept arbitrary commands, test paths, or package installation. The full unittest suite tests analyzer behavior, patch validity, API boundaries, and the fixed corpus.
 

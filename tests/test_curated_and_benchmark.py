@@ -43,7 +43,7 @@ class FixedBenchmarkTests(unittest.TestCase):
         cls.report = run_benchmark()
 
     def test_fixed_fixture_count(self):
-        self.assertEqual(24, self.report["totals"]["fixtures"])
+        self.assertEqual(34, self.report["totals"]["fixtures"])
 
     def test_every_expected_category_is_detected(self):
         for case in self.report["cases"]:

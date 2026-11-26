@@ -45,7 +45,7 @@ All candidates are in-memory, syntax-checked, review-only, and never applied. Se
 `_CURATED_SNIPPETS` contains fixed trusted text. `SUITES` maps allowlisted IDs to those cases. The cases are analyzed by the engine, not executed. Unknown IDs fail closed.
 
 ## Benchmark
-A fixed 24-case manifest labels expected security categories. Category-level micro precision/recall/F1 and fixture-level metrics are reported. `analysis_gap` is counted separately. A corpus hash makes fixture drift visible.
+A fixed 34-case manifest labels expected security categories. Category-level micro precision/recall/F1 and fixture-level metrics are reported. `analysis_gap` is counted separately. A corpus hash makes fixture drift visible.
 
 ## Failure behavior
 Invalid JSON, unsupported fields/modes/languages, oversized bodies, malformed diffs, unknown suites, and parse gaps produce bounded errors or explicit low-severity gaps. Internal exceptions return a generic 500 and never expose input or stack traces.

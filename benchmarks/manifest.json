@@ -1,5 +1,5 @@
 {
-  "fixture_set": "specsentinel-fixed-v1",
+  "fixture_set": "specsentinel-fixed-v2",
   "description": "Small, fixed, hand-labeled corpus. Category-level labels are mutually exclusive expectations for benchmark scoring; other valid findings are counted as false positives.",
   "cases": [
     {"path": "py_eval_vulnerable.py", "mode": "snippet", "expected_vulnerable": true, "expected_categories": ["dangerous_api"]},
@@ -25,6 +25,16 @@
     {"path": "package-vulnerable.json", "mode": "snippet", "expected_vulnerable": true, "expected_categories": ["dependency"]},
     {"path": "package-safe.json", "mode": "snippet", "expected_vulnerable": false, "expected_categories": []},
     {"path": "vulnerable.diff", "mode": "diff", "expected_vulnerable": true, "expected_categories": ["dangerous_api", "input_validation"]},
-    {"path": "safe.diff", "mode": "diff", "expected_vulnerable": false, "expected_categories": []}
+    {"path": "safe.diff", "mode": "diff", "expected_vulnerable": false, "expected_categories": []},
+    {"path": "py_request_data_vulnerable.py", "mode": "snippet", "expected_vulnerable": true, "expected_categories": ["input_validation"]},
+    {"path": "py_request_data_safe.py", "mode": "snippet", "expected_vulnerable": false, "expected_categories": []},
+    {"path": "py_str_validator_vulnerable.py", "mode": "snippet", "expected_vulnerable": true, "expected_categories": ["input_validation"]},
+    {"path": "py_str_validator_safe.py", "mode": "snippet", "expected_vulnerable": false, "expected_categories": []},
+    {"path": "js_template_vulnerable.js", "mode": "snippet", "expected_vulnerable": true, "expected_categories": ["dangerous_api", "input_validation"]},
+    {"path": "js_template_safe.js", "mode": "snippet", "expected_vulnerable": false, "expected_categories": []},
+    {"path": "js_child_process_vulnerable.js", "mode": "snippet", "expected_vulnerable": true, "expected_categories": ["dangerous_api"]},
+    {"path": "js_child_process_commented_safe.js", "mode": "snippet", "expected_vulnerable": false, "expected_categories": []},
+    {"path": "js_long_route_vulnerable.js", "mode": "snippet", "expected_vulnerable": true, "expected_categories": ["async_permission"]},
+    {"path": "js_long_route_safe.js", "mode": "snippet", "expected_vulnerable": false, "expected_categories": []}
   ]
 }

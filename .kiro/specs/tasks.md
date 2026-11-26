@@ -12,7 +12,7 @@
 - [x] Implement strict loopback JSON API and static asset server.
 - [x] Add safe/vulnerable source and diff fixtures.
 - [x] Add deterministic true-positive, false-positive, patch, dependency, non-execution, and HTTP boundary tests.
-- [x] Add fixed 24-case benchmark manifest, generator, JSON report, and Markdown report.
+- [x] Add fixed 34-case benchmark manifest, generator, JSON report, and Markdown report.
 - [x] Document run/test commands, methodology, API, boundaries, and known gaps.
 - [x] Add `.kiro` specs, steering guidance, and an illustrative test hook JSON.
 - [x] Run the complete unittest suite and server smoke test.
