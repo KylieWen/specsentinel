@@ -1,0 +1,14 @@
+diff --git a/routes.py b/routes.py
+--- a/routes.py
++++ b/routes.py
+@@ -1,5 +1,6 @@
+ import ast
+ from fastapi import FastAPI
+ 
+ app = FastAPI()
+ 
+ @app.post("/preview")
+-async def preview(expression: str):
+-    return {"value": eval(expression)}
++async def preview(expression: str):
++    return {"value": ast.literal_eval(expression)}

@@ -1,0 +1,30 @@
+{
+  "fixture_set": "specsentinel-fixed-v1",
+  "description": "Small, fixed, hand-labeled corpus. Category-level labels are mutually exclusive expectations for benchmark scoring; other valid findings are counted as false positives.",
+  "cases": [
+    {"path": "py_eval_vulnerable.py", "mode": "snippet", "expected_vulnerable": true, "expected_categories": ["dangerous_api"]},
+    {"path": "py_eval_safe.py", "mode": "snippet", "expected_vulnerable": false, "expected_categories": []},
+    {"path": "py_shell_vulnerable.py", "mode": "snippet", "expected_vulnerable": true, "expected_categories": ["dangerous_api"]},
+    {"path": "py_shell_safe.py", "mode": "snippet", "expected_vulnerable": false, "expected_categories": []},
+    {"path": "py_validation_vulnerable.py", "mode": "snippet", "expected_vulnerable": true, "expected_categories": ["input_validation"]},
+    {"path": "py_validation_safe.py", "mode": "snippet", "expected_vulnerable": false, "expected_categories": []},
+    {"path": "py_async_vulnerable.py", "mode": "snippet", "expected_vulnerable": true, "expected_categories": ["async_permission"]},
+    {"path": "py_async_safe.py", "mode": "snippet", "expected_vulnerable": false, "expected_categories": []},
+    {"path": "py_yaml_vulnerable.py", "mode": "snippet", "expected_vulnerable": true, "expected_categories": ["dangerous_api"]},
+    {"path": "py_yaml_safe.py", "mode": "snippet", "expected_vulnerable": false, "expected_categories": []},
+    {"path": "js_eval_vulnerable.js", "mode": "snippet", "expected_vulnerable": true, "expected_categories": ["dangerous_api"]},
+    {"path": "js_eval_safe.js", "mode": "snippet", "expected_vulnerable": false, "expected_categories": []},
+    {"path": "js_dom_vulnerable.js", "mode": "snippet", "expected_vulnerable": true, "expected_categories": ["dangerous_api"]},
+    {"path": "js_dom_safe.js", "mode": "snippet", "expected_vulnerable": false, "expected_categories": []},
+    {"path": "js_sql_vulnerable.js", "mode": "snippet", "expected_vulnerable": true, "expected_categories": ["input_validation"]},
+    {"path": "js_sql_safe.js", "mode": "snippet", "expected_vulnerable": false, "expected_categories": []},
+    {"path": "js_async_vulnerable.js", "mode": "snippet", "expected_vulnerable": true, "expected_categories": ["async_permission"]},
+    {"path": "js_async_safe.js", "mode": "snippet", "expected_vulnerable": false, "expected_categories": []},
+    {"path": "requirements-vulnerable.txt", "mode": "snippet", "expected_vulnerable": true, "expected_categories": ["dependency"]},
+    {"path": "requirements-safe.txt", "mode": "snippet", "expected_vulnerable": false, "expected_categories": []},
+    {"path": "package-vulnerable.json", "mode": "snippet", "expected_vulnerable": true, "expected_categories": ["dependency"]},
+    {"path": "package-safe.json", "mode": "snippet", "expected_vulnerable": false, "expected_categories": []},
+    {"path": "vulnerable.diff", "mode": "diff", "expected_vulnerable": true, "expected_categories": ["dangerous_api", "input_validation"]},
+    {"path": "safe.diff", "mode": "diff", "expected_vulnerable": false, "expected_categories": []}
+  ]
+}

@@ -1,0 +1,420 @@
+{
+  "cases": [
+    {
+      "actual_categories": [
+        "dangerous_api"
+      ],
+      "analysis_gaps": 0,
+      "detected": true,
+      "expected_categories": [
+        "dangerous_api"
+      ],
+      "expected_vulnerable": true,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "finding_ids": [
+        "py-3de68fa9be"
+      ],
+      "mode": "snippet",
+      "path": "py_eval_vulnerable.py",
+      "true_positives": 1
+    },
+    {
+      "actual_categories": [],
+      "analysis_gaps": 0,
+      "detected": false,
+      "expected_categories": [],
+      "expected_vulnerable": false,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "finding_ids": [],
+      "mode": "snippet",
+      "path": "py_eval_safe.py",
+      "true_positives": 0
+    },
+    {
+      "actual_categories": [
+        "dangerous_api"
+      ],
+      "analysis_gaps": 0,
+      "detected": true,
+      "expected_categories": [
+        "dangerous_api"
+      ],
+      "expected_vulnerable": true,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "finding_ids": [
+        "py-a2b6e461e6"
+      ],
+      "mode": "snippet",
+      "path": "py_shell_vulnerable.py",
+      "true_positives": 1
+    },
+    {
+      "actual_categories": [],
+      "analysis_gaps": 0,
+      "detected": false,
+      "expected_categories": [],
+      "expected_vulnerable": false,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "finding_ids": [],
+      "mode": "snippet",
+      "path": "py_shell_safe.py",
+      "true_positives": 0
+    },
+    {
+      "actual_categories": [
+        "input_validation"
+      ],
+      "analysis_gaps": 0,
+      "detected": true,
+      "expected_categories": [
+        "input_validation"
+      ],
+      "expected_vulnerable": true,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "finding_ids": [
+        "py-286658906f"
+      ],
+      "mode": "snippet",
+      "path": "py_validation_vulnerable.py",
+      "true_positives": 1
+    },
+    {
+      "actual_categories": [],
+      "analysis_gaps": 0,
+      "detected": false,
+      "expected_categories": [],
+      "expected_vulnerable": false,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "finding_ids": [],
+      "mode": "snippet",
+      "path": "py_validation_safe.py",
+      "true_positives": 0
+    },
+    {
+      "actual_categories": [
+        "async_permission"
+      ],
+      "analysis_gaps": 0,
+      "detected": true,
+      "expected_categories": [
+        "async_permission"
+      ],
+      "expected_vulnerable": true,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "finding_ids": [
+        "py-032686b008"
+      ],
+      "mode": "snippet",
+      "path": "py_async_vulnerable.py",
+      "true_positives": 1
+    },
+    {
+      "actual_categories": [],
+      "analysis_gaps": 0,
+      "detected": false,
+      "expected_categories": [],
+      "expected_vulnerable": false,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "finding_ids": [],
+      "mode": "snippet",
+      "path": "py_async_safe.py",
+      "true_positives": 0
+    },
+    {
+      "actual_categories": [
+        "dangerous_api"
+      ],
+      "analysis_gaps": 0,
+      "detected": true,
+      "expected_categories": [
+        "dangerous_api"
+      ],
+      "expected_vulnerable": true,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "finding_ids": [
+        "py-0bece539b3"
+      ],
+      "mode": "snippet",
+      "path": "py_yaml_vulnerable.py",
+      "true_positives": 1
+    },
+    {
+      "actual_categories": [],
+      "analysis_gaps": 0,
+      "detected": false,
+      "expected_categories": [],
+      "expected_vulnerable": false,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "finding_ids": [],
+      "mode": "snippet",
+      "path": "py_yaml_safe.py",
+      "true_positives": 0
+    },
+    {
+      "actual_categories": [
+        "dangerous_api"
+      ],
+      "analysis_gaps": 0,
+      "detected": true,
+      "expected_categories": [
+        "dangerous_api"
+      ],
+      "expected_vulnerable": true,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "finding_ids": [
+        "js-20c15e217a"
+      ],
+      "mode": "snippet",
+      "path": "js_eval_vulnerable.js",
+      "true_positives": 1
+    },
+    {
+      "actual_categories": [],
+      "analysis_gaps": 0,
+      "detected": false,
+      "expected_categories": [],
+      "expected_vulnerable": false,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "finding_ids": [],
+      "mode": "snippet",
+      "path": "js_eval_safe.js",
+      "true_positives": 0
+    },
+    {
+      "actual_categories": [
+        "dangerous_api"
+      ],
+      "analysis_gaps": 0,
+      "detected": true,
+      "expected_categories": [
+        "dangerous_api"
+      ],
+      "expected_vulnerable": true,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "finding_ids": [
+        "js-9695814e14"
+      ],
+      "mode": "snippet",
+      "path": "js_dom_vulnerable.js",
+      "true_positives": 1
+    },
+    {
+      "actual_categories": [],
+      "analysis_gaps": 0,
+      "detected": false,
+      "expected_categories": [],
+      "expected_vulnerable": false,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "finding_ids": [],
+      "mode": "snippet",
+      "path": "js_dom_safe.js",
+      "true_positives": 0
+    },
+    {
+      "actual_categories": [
+        "input_validation"
+      ],
+      "analysis_gaps": 0,
+      "detected": true,
+      "expected_categories": [
+        "input_validation"
+      ],
+      "expected_vulnerable": true,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "finding_ids": [
+        "js-848947802f"
+      ],
+      "mode": "snippet",
+      "path": "js_sql_vulnerable.js",
+      "true_positives": 1
+    },
+    {
+      "actual_categories": [],
+      "analysis_gaps": 0,
+      "detected": false,
+      "expected_categories": [],
+      "expected_vulnerable": false,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "finding_ids": [],
+      "mode": "snippet",
+      "path": "js_sql_safe.js",
+      "true_positives": 0
+    },
+    {
+      "actual_categories": [
+        "async_permission"
+      ],
+      "analysis_gaps": 0,
+      "detected": true,
+      "expected_categories": [
+        "async_permission"
+      ],
+      "expected_vulnerable": true,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "finding_ids": [
+        "js-ca355f8d01"
+      ],
+      "mode": "snippet",
+      "path": "js_async_vulnerable.js",
+      "true_positives": 1
+    },
+    {
+      "actual_categories": [],
+      "analysis_gaps": 0,
+      "detected": false,
+      "expected_categories": [],
+      "expected_vulnerable": false,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "finding_ids": [],
+      "mode": "snippet",
+      "path": "js_async_safe.js",
+      "true_positives": 0
+    },
+    {
+      "actual_categories": [
+        "dependency"
+      ],
+      "analysis_gaps": 0,
+      "detected": true,
+      "expected_categories": [
+        "dependency"
+      ],
+      "expected_vulnerable": true,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "finding_ids": [
+        "dep-f04389ed25",
+        "dep-71cf35cddd"
+      ],
+      "mode": "snippet",
+      "path": "requirements-vulnerable.txt",
+      "true_positives": 1
+    },
+    {
+      "actual_categories": [],
+      "analysis_gaps": 0,
+      "detected": false,
+      "expected_categories": [],
+      "expected_vulnerable": false,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "finding_ids": [],
+      "mode": "snippet",
+      "path": "requirements-safe.txt",
+      "true_positives": 0
+    },
+    {
+      "actual_categories": [
+        "dependency"
+      ],
+      "analysis_gaps": 0,
+      "detected": true,
+      "expected_categories": [
+        "dependency"
+      ],
+      "expected_vulnerable": true,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "finding_ids": [
+        "dep-3803dd37cd",
+        "dep-3fa41485e0"
+      ],
+      "mode": "snippet",
+      "path": "package-vulnerable.json",
+      "true_positives": 1
+    },
+    {
+      "actual_categories": [],
+      "analysis_gaps": 0,
+      "detected": false,
+      "expected_categories": [],
+      "expected_vulnerable": false,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "finding_ids": [],
+      "mode": "snippet",
+      "path": "package-safe.json",
+      "true_positives": 0
+    },
+    {
+      "actual_categories": [
+        "dangerous_api",
+        "input_validation"
+      ],
+      "analysis_gaps": 0,
+      "detected": true,
+      "expected_categories": [
+        "dangerous_api",
+        "input_validation"
+      ],
+      "expected_vulnerable": true,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "finding_ids": [
+        "py-bf43fec37b",
+        "py-e97f483843"
+      ],
+      "mode": "diff",
+      "path": "vulnerable.diff",
+      "true_positives": 2
+    },
+    {
+      "actual_categories": [],
+      "analysis_gaps": 0,
+      "detected": false,
+      "expected_categories": [],
+      "expected_vulnerable": false,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "finding_ids": [],
+      "mode": "diff",
+      "path": "safe.diff",
+      "true_positives": 0
+    }
+  ],
+  "category_metrics": {
+    "f1_percent": 100.0,
+    "precision_percent": 100.0,
+    "recall_percent": 100.0
+  },
+  "corpus_sha256": "af47799335c3281c52f477287dd3ff4a98615d8566e3ce817c4d54384774d945",
+  "fixture_metrics": {
+    "f1_percent": 100.0,
+    "precision_percent": 100.0,
+    "recall_percent": 100.0
+  },
+  "fixture_set": "specsentinel-fixed-v1",
+  "limitations": [
+    "Small illustrative corpus, not an independent security evaluation or generalization claim.",
+    "JavaScript/TypeScript labels measure lexical pattern recall only.",
+    "Dependency labels cover only the bundled offline signatures."
+  ],
+  "method": "Category-level micro scoring on a fixed hand-labeled corpus. analysis_gap is reported separately and excluded from security precision/recall.",
+  "totals": {
+    "analysis_gaps": 0,
+    "category_false_negatives": 0,
+    "category_false_positives": 0,
+    "category_true_positives": 13,
+    "fixtures": 24,
+    "safe_fixtures": 12,
+    "vulnerable_fixtures": 12
+  }
+}

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.idea/
+media/*-segments/
+media/video-check-*.png
+.DS_Store

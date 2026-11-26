@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "specsentinel-run-tests",
+      "description": "Run SpecSentinel's deterministic unittest suite when a Kiro agent session stops.",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "python -m unittest discover -s tests -v"
+      },
+      "timeout": 120
+    }
+  ]
+}
