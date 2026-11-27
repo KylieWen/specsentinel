@@ -42,6 +42,17 @@ class SpecSentinelHandler(BaseHTTPRequestHandler):
         self._headers(status, "application/json; charset=utf-8", len(data))
         self.wfile.write(data)
 
+    def _discard_available_body(self) -> None:
+        """Drain bounded pending bytes so Windows does not reset rejected replies."""
+        previous_timeout = self.connection.gettimeout()
+        try:
+            self.connection.settimeout(0.05)
+            self.rfile.read1(MAX_BODY_BYTES)
+        except (OSError, ValueError):
+            pass
+        finally:
+            self.connection.settimeout(previous_timeout)
+
     def _host_allowed(self) -> bool:
         host = self.headers.get("Host", "")
         # Host header prevents DNS-rebinding pages from talking to this server.
@@ -97,26 +108,32 @@ class SpecSentinelHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         if not self._host_allowed():
+            self._discard_available_body()
             self._json(403, {"error": "Host or Origin is not allowed."})
             return
         if urlsplit(self.path).path != "/api/analyze":
+            self._discard_available_body()
             self._json(404, {"error": "Not found."})
             return
         if self.headers.get("Transfer-Encoding"):
+            self._discard_available_body()
             self._json(400, {"error": "Chunked request bodies are not accepted."})
             return
         if self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower() != "application/json":
+            self._discard_available_body()
             self._json(415, {"error": "Content-Type must be application/json."})
             return
         try:
             length = int(self.headers.get("Content-Length", "0"))
         except ValueError:
+            self._discard_available_body()
             self._json(400, {"error": "Invalid Content-Length."})
             return
         if length == 0:
             self._json(400, {"error": "Request body must contain a JSON object."})
             return
         if length < 0 or length > MAX_BODY_BYTES:
+            self._discard_available_body()
             self._json(413, {"error": f"Request body must be between 1 and {MAX_BODY_BYTES:,} bytes."})
             return
         started = time.monotonic()

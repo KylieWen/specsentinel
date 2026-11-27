@@ -64,6 +64,14 @@ class ServerTests(unittest.TestCase):
         self.assertNotIn(b'href="/styles.css"', body)
         self.assertNotIn(b'src="/app.js"', body)
 
+    def test_pages_copy_uses_subpath_safe_urls(self):
+        body = (Path(__file__).resolve().parents[1] / "docs" / "index.html").read_bytes()
+        self.assertIn(b'href="./styles.css"', body)
+        self.assertIn(b'src="./app.js"', body)
+        self.assertIn(b'href="./"', body)
+        self.assertNotIn(b'href="/styles.css"', body)
+        self.assertNotIn(b'src="/app.js"', body)
+
     def test_analysis_endpoint(self):
         status, _, body = self.request("/api/analyze", method="POST", payload={
             "mode": "snippet", "content": "value = eval(user_input)\n", "filename": "x.py",
