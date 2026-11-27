@@ -125,7 +125,7 @@ LICENSE              MIT license
 
 ## Kiro usage
 
-SpecSentinel was reviewed in **Kiro IDE 1.4.236** using a Google-authenticated session. Kiro read `app/server.py`, `app/python_analyzer.py`, and `app/js_analyzer.py`, ran the 42-test suite, and returned twelve concrete findings. The reviewed issues were fixed and regression tests were added, bringing the suite to 52 tests, including static-demo payload checks. See [KIRO_REVIEW.md](KIRO_REVIEW.md) for the session ID, prompt, findings, and verification evidence.
+SpecSentinel was reviewed in **Kiro IDE 1.4.236** using a Google-authenticated session. Kiro read `app/server.py`, `app/python_analyzer.py`, and `app/js_analyzer.py`, ran the 42-test suite, and returned twelve concrete findings. The reviewed issues were fixed and regression tests were added, bringing the suite to 53 tests, including static-demo payload and subpath-safe asset URL checks. See [KIRO_REVIEW.md](KIRO_REVIEW.md) for the session ID, prompt, findings, and verification evidence.
 
 ## License
 

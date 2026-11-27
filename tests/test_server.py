@@ -55,6 +55,15 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(200, status)
         self.assertIn("vulnerable", json.loads(body))
 
+    def test_static_ui_uses_subpath_safe_urls(self):
+        status, _, body = self.request("/")
+        self.assertEqual(200, status)
+        self.assertIn(b'href="./styles.css"', body)
+        self.assertIn(b'src="./app.js"', body)
+        self.assertIn(b'href="./"', body)
+        self.assertNotIn(b'href="/styles.css"', body)
+        self.assertNotIn(b'src="/app.js"', body)
+
     def test_analysis_endpoint(self):
         status, _, body = self.request("/api/analyze", method="POST", payload={
             "mode": "snippet", "content": "value = eval(user_input)\n", "filename": "x.py",
