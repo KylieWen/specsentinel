@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SpecSentinel is an offline repository change risk and repair copilot.">
+  <title>SpecSentinel — Local change risk copilot</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="SpecSentinel home">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span>Spec<span class="brand-accent">Sentinel</span></span>
+    </a>
+    <div class="topbar-meta">
+      <span class="event-label">KIROWEEN 2026 PROJECT</span>
+      <span class="offline-pill"><span class="status-dot"></span> Offline · localhost only</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">REPOSITORY CHANGE RISK &amp; REPAIR COPILOT</p>
+        <h1 id="hero-title">Catch risky changes.<br><span>Ship with evidence.</span></h1>
+        <p class="hero-copy">Conservative static analysis for Python, clearly labeled JavaScript/TypeScript heuristics, and minimal review-only repair suggestions. Your code stays in this browser-to-localhost loop.</p>
+      </div>
+      <div class="hero-proof" aria-label="Security properties">
+        <div><strong>0</strong><span>external requests</span></div>
+        <div><strong>0</strong><span>submitted code executions</span></div>
+        <div><strong>100%</strong><span>local analysis</span></div>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Analysis workspace">
+      <div class="panel input-panel">
+        <div class="panel-heading">
+          <div><span class="step-number">01</span><h2>Inspect a change</h2></div>
+          <span id="char-count" class="muted">0 characters</span>
+        </div>
+        <div class="control-row">
+          <div class="segmented" aria-label="Input mode">
+            <button id="mode-snippet" class="segment active" type="button" aria-pressed="true">Source snippet</button>
+            <button id="mode-diff" class="segment" type="button" aria-pressed="false">Unified Git diff</button>
+          </div>
+          <label class="file-control">Open file<input id="file-input" type="file" accept=".py,.js,.jsx,.ts,.tsx,.diff,.patch,.txt"></label>
+        </div>
+        <div class="sample-row" aria-label="Load a sample">
+          <span>Try a sample</span>
+          <button type="button" data-sample="vulnerable">Vulnerable Python</button>
+          <button type="button" data-sample="safe">Safe Python</button>
+          <button type="button" data-sample="javascript">Risky JS/TS</button>
+          <button type="button" data-sample="diff">Git diff</button>
+        </div>
+        <div class="editor-shell">
+          <div class="editor-toolbar">
+            <div class="editor-file"><span class="file-glyph" aria-hidden="true"></span><input id="filename" aria-label="Display filename" value="routes.py" maxlength="240" spellcheck="false"></div>
+            <select id="language" aria-label="Analyzer language">
+              <option value="auto">Auto detect</option>
+              <option value="python">Python AST</option>
+              <option value="javascript">JS/TS lexical</option>
+              <option value="typescript">TS lexical</option>
+            </select>
+          </div>
+          <textarea id="source-input" aria-label="Source snippet or unified diff" spellcheck="false" placeholder="Paste Python source, JavaScript/TypeScript, or a unified Git diff…"></textarea>
+        </div>
+        <div class="input-footer">
+          <label class="check-label"><input id="run-tests" type="checkbox"> Run curated regression tests</label>
+          <span class="muted">Ctrl / ⌘ + Enter</span>
+        </div>
+        <button id="analyze-button" class="primary-button" type="button"><span id="analyze-label">Analyze change</span><span class="button-arrow" aria-hidden="true">→</span></button>
+        <p id="input-error" class="error-message" role="alert"></p>
+        <div class="input-note"><strong>Boundary:</strong> input is parsed as text. SpecSentinel never executes it, imports it, applies patches, or sends it off-device.</div>
+      </div>
+
+      <div class="panel results-panel" aria-labelledby="results-title">
+        <div class="panel-heading">
+          <div><span class="step-number">02</span><h2 id="results-title">Review the evidence</h2></div>
+          <button id="download-report" class="text-button" type="button" disabled>Export JSON</button>
+        </div>
+        <div id="empty-state" class="empty-state">
+          <div class="scan-visual" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <h3>Your review starts here</h3>
+          <p>Paste a change or load a sample. Findings will include severity, confidence, exact source evidence, and repair guidance.</p>
+          <div class="empty-tags"><span>Python AST</span><span>JS/TS lexical</span><span>Dependency signatures</span></div>
+        </div>
+        <div id="results-content" hidden>
+          <div class="summary-grid">
+            <div id="score-ring" class="score-ring" role="img" aria-label="Risk score">
+              <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ring-track" cx="50" cy="50" r="42"></circle><circle id="ring-progress" class="ring-progress" cx="50" cy="50" r="42"></circle></svg>
+              <div><strong id="risk-score">0</strong><span id="risk-label">CLEAR</span></div>
+            </div>
+            <div class="summary-copy"><p class="eyebrow">CHANGE RISK SCORE</p><h3 id="summary-title">No findings</h3><p id="summary-subtitle">Analyze a change to begin.</p><div id="file-chips" class="file-chips"></div></div>
+          </div>
+          <div class="severity-grid" aria-label="Finding counts">
+            <div class="severity critical"><span>Critical</span><strong id="count-critical">0</strong></div>
+            <div class="severity high"><span>High</span><strong id="count-high">0</strong></div>
+            <div class="severity medium"><span>Medium</span><strong id="count-medium">0</strong></div>
+            <div class="severity low"><span>Low</span><strong id="count-low">0</strong></div>
+          </div>
+          <div class="result-toolbar">
+            <div class="tabs" role="tablist" aria-label="Result views">
+              <button id="tab-findings" class="tab active" role="tab" aria-selected="true" aria-controls="view-findings" data-tab="findings">Findings <span id="finding-tab-count">0</span></button>
+              <button id="tab-patches" class="tab" role="tab" aria-selected="false" aria-controls="view-patches" data-tab="patches">Patches <span id="patch-tab-count">0</span></button>
+              <button id="tab-tests" class="tab" role="tab" aria-selected="false" aria-controls="view-tests" data-tab="tests">Tests <span id="test-tab-dot"></span></button>
+            </div>
+            <select id="severity-filter" aria-label="Filter findings by severity"><option value="all">All severities</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
+          </div>
+          <div id="view-findings" class="tab-view" role="tabpanel" aria-labelledby="tab-findings"></div>
+          <div id="view-patches" class="tab-view" role="tabpanel" aria-labelledby="tab-patches" hidden></div>
+          <div id="view-tests" class="tab-view" role="tabpanel" aria-labelledby="tab-tests" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="method-strip" aria-label="Analysis methodology">
+      <div><span class="method-icon">AST</span><h3>Parse, don't run</h3><p>Python is inspected with the standard-library AST. No bytecode, imports, or evaluation.</p></div>
+      <div><span class="method-icon">≈</span><h3>Heuristics stay labeled</h3><p>JS/TS uses lexical patterns only. It cannot understand types, frameworks, or full control flow.</p></div>
+      <div><span class="method-icon">Δ</span><h3>Minimal, review-only repairs</h3><p>Safe Python suggestions include before/after diffs and a syntax check. Nothing is auto-applied.</p></div>
+    </section>
+    <section class="boundary-banner"><span class="shield" aria-hidden="true">✓</span><div><strong>Designed for a narrow trust boundary</strong><p>Only bundled curated fixtures can be used by the test feature. Untrusted snippets cannot choose commands, packages, paths, or test cases.</p></div></section>
+  </main>
+  <footer><span>SpecSentinel MVP · Kiroween 2026</span><span>Deterministic · dependency-free · MIT licensed</span></footer>
+  <div id="loading-overlay" class="loading-overlay" hidden><div class="loader"></div><p>Analyzing locally…</p></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
