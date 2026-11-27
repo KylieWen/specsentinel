@@ -46,7 +46,8 @@ Kiro read the three requested files, executed the project's unittest suite, and 
 
 ## Post-fix Verification
 
-- `python -m unittest discover -s tests -v`: **53/53 passed**, including the added subpath-safe static asset regression.
+- `python -m unittest discover -s tests -v`: **53/53 passed** immediately after the Kiro review fixes, including the added subpath-safe static asset regression.
+- Current pre-submission verification: **54/54 passed** after adding the published-Pages copy regression and Windows rejected-request handling fix; source and clean ZIP each passed ten consecutive full-suite runs.
 - `python benchmark.py --check`: reports current; fixed 34-fixture benchmark records 19 true positives, 0 false positives, 0 false negatives, and 0 analysis gaps.
 - Browser smoke test: vulnerable sample produces five findings and one review-only patch; curated regression suite passes 4/4 without executing submitted code.
 
